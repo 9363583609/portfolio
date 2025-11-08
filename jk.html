@@ -1,0 +1,2041 @@
+<!doctype html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JK Portfolio</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+    body {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+      animation: gradientShift 8s ease-in-out infinite;
+      color: #f8fafc;
+      overflow-x: hidden;
+      min-height: 100%;
+    }
+
+    @keyframes gradientShift {
+      0%, 100% {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+      }
+      25% {
+        background: linear-gradient(135deg, #4facfe 0%, #00f2fe 50%, #667eea 100%);
+      }
+      50% {
+        background: linear-gradient(135deg, #43e97b 0%, #38f9d7 50%, #4facfe 100%);
+      }
+      75% {
+        background: linear-gradient(135deg, #fa709a 0%, #fee140 50%, #43e97b 100%);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    /* Animated background particles */
+    .particles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Wave effects */
+    .waves-container {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .waves {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 320px;
+      animation: waveFlow 15s ease-in-out infinite;
+    }
+
+    .waves-2 {
+      animation: waveFlow 20s ease-in-out infinite reverse;
+      opacity: 0.7;
+    }
+
+    .waves-3 {
+      animation: waveFlow 25s ease-in-out infinite;
+      opacity: 0.5;
+    }
+
+    .wave-1 {
+      animation: waveMove1 12s ease-in-out infinite;
+    }
+
+    .wave-2 {
+      animation: waveMove2 16s ease-in-out infinite;
+    }
+
+    .wave-3 {
+      animation: waveMove3 20s ease-in-out infinite;
+    }
+
+    @keyframes waveFlow {
+      0%, 100% {
+        transform: translateX(0) scale(1);
+      }
+      25% {
+        transform: translateX(-25px) scale(1.02);
+      }
+      50% {
+        transform: translateX(0) scale(0.98);
+      }
+      75% {
+        transform: translateX(25px) scale(1.01);
+      }
+    }
+
+    @keyframes waveMove1 {
+      0%, 100% {
+        d: path("M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,149.3C960,160,1056,160,1152,138.7C1248,117,1344,75,1392,53.3L1440,32L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z");
+      }
+      25% {
+        d: path("M0,128L48,144C96,160,192,192,288,192C384,192,480,160,576,154.7C672,149,768,171,864,181.3C960,192,1056,192,1152,170.7C1248,149,1344,107,1392,85.3L1440,64L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z");
+      }
+      50% {
+        d: path("M0,64L48,80C96,96,192,128,288,128C384,128,480,96,576,90.7C672,85,768,107,864,117.3C960,128,1056,128,1152,106.7C1248,85,1344,43,1392,21.3L1440,0L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z");
+      }
+      75% {
+        d: path("M0,160L48,176C96,192,192,224,288,224C384,224,480,192,576,186.7C672,181,768,203,864,213.3C960,224,1056,224,1152,202.7C1248,181,1344,139,1392,117.3L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z");
+      }
+    }
+
+    @keyframes waveMove2 {
+      0%, 100% {
+        d: path("M0,224L48,208C96,192,192,160,288,149.3C384,139,480,149,576,170.7C672,192,768,224,864,224C960,224,1056,192,1152,181.3C1248,171,1344,181,1392,186.7L1440,192L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z");
+      }
+      33% {
+        d: path("M0,192L48,176C96,160,192,128,288,117.3C384,107,480,117,576,138.7C672,160,768,192,864,192C960,192,1056,160,1152,149.3C1248,139,1344,149,1392,154.7L1440,160L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z");
+      }
+      66% {
+        d: path("M0,256L48,240C96,224,192,192,288,181.3C384,171,480,181,576,202.7C672,224,768,256,864,256C960,256,1056,224,1152,213.3C1248,203,1344,213,1392,218.7L1440,224L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z");
+      }
+    }
+
+    @keyframes waveMove3 {
+      0%, 100% {
+        d: path("M0,160L48,170.7C96,181,192,203,288,197.3C384,192,480,160,576,138.7C672,117,768,107,864,122.7C960,139,1056,181,1152,186.7C1248,192,1344,160,1392,144L1440,128L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z");
+      }
+      50% {
+        d: path("M0,128L48,138.7C96,149,192,171,288,165.3C384,160,480,128,576,106.7C672,85,768,75,864,90.7C960,107,1056,149,1152,154.7C1248,160,1344,128,1392,112L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z");
+      }
+    }
+
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      animation: float 20s infinite ease-in-out;
+    }
+
+    .particle:nth-child(odd) {
+      background: linear-gradient(45deg, rgba(255, 107, 107, 0.3), rgba(238, 90, 36, 0.2));
+    }
+
+    .particle:nth-child(even) {
+      background: linear-gradient(45deg, rgba(79, 172, 254, 0.3), rgba(0, 242, 254, 0.2));
+    }
+
+    .particle:nth-child(3n) {
+      background: linear-gradient(45deg, rgba(67, 233, 123, 0.3), rgba(56, 249, 215, 0.2));
+    }
+
+    /* Animation Style 1: Classic Float */
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0) translateX(0) scale(1) rotate(0deg);
+        opacity: 0.4;
+      }
+      25% {
+        transform: translateY(-120px) translateX(80px) scale(1.3) rotate(90deg);
+        opacity: 0.7;
+      }
+      50% {
+        transform: translateY(-250px) translateX(-80px) scale(0.7) rotate(180deg);
+        opacity: 0.5;
+      }
+      75% {
+        transform: translateY(-120px) translateX(-120px) scale(1.2) rotate(270deg);
+        opacity: 0.6;
+      }
+    }
+
+    /* Animation Style 2: Spiral Dance */
+    @keyframes spiralDance {
+      0% {
+        transform: translateX(0) translateY(0) rotate(0deg) scale(1);
+        opacity: 0.3;
+      }
+      25% {
+        transform: translateX(100px) translateY(-50px) rotate(90deg) scale(1.5);
+        opacity: 0.8;
+      }
+      50% {
+        transform: translateX(0) translateY(-100px) rotate(180deg) scale(0.8);
+        opacity: 0.6;
+      }
+      75% {
+        transform: translateX(-100px) translateY(-50px) rotate(270deg) scale(1.2);
+        opacity: 0.7;
+      }
+      100% {
+        transform: translateX(0) translateY(0) rotate(360deg) scale(1);
+        opacity: 0.3;
+      }
+    }
+
+    /* Animation Style 3: Pulse Wave */
+    @keyframes pulseWave {
+      0%, 100% {
+        transform: scale(0.5) translateY(0) rotate(0deg);
+        opacity: 0.2;
+      }
+      20% {
+        transform: scale(1.8) translateY(-30px) rotate(72deg);
+        opacity: 0.9;
+      }
+      40% {
+        transform: scale(0.8) translateY(-60px) rotate(144deg);
+        opacity: 0.4;
+      }
+      60% {
+        transform: scale(1.5) translateY(-90px) rotate(216deg);
+        opacity: 0.7;
+      }
+      80% {
+        transform: scale(1.1) translateY(-120px) rotate(288deg);
+        opacity: 0.5;
+      }
+    }
+
+    /* Animation Style 4: Orbit Motion */
+    @keyframes orbitMotion {
+      0% {
+        transform: translateX(0) translateY(0) rotate(0deg) scale(1);
+        opacity: 0.4;
+      }
+      25% {
+        transform: translateX(150px) translateY(-75px) rotate(90deg) scale(1.3);
+        opacity: 0.8;
+      }
+      50% {
+        transform: translateX(0) translateY(-150px) rotate(180deg) scale(0.7);
+        opacity: 0.6;
+      }
+      75% {
+        transform: translateX(-150px) translateY(-75px) rotate(270deg) scale(1.1);
+        opacity: 0.7;
+      }
+      100% {
+        transform: translateX(0) translateY(0) rotate(360deg) scale(1);
+        opacity: 0.4;
+      }
+    }
+
+    /* Animation Style 5: Zigzag Flow */
+    @keyframes zigzagFlow {
+      0%, 100% {
+        transform: translateX(0) translateY(0) skewX(0deg) scale(1);
+        opacity: 0.3;
+      }
+      16% {
+        transform: translateX(80px) translateY(-40px) skewX(15deg) scale(1.2);
+        opacity: 0.7;
+      }
+      33% {
+        transform: translateX(-60px) translateY(-80px) skewX(-10deg) scale(0.9);
+        opacity: 0.5;
+      }
+      50% {
+        transform: translateX(120px) translateY(-120px) skewX(20deg) scale(1.4);
+        opacity: 0.8;
+      }
+      66% {
+        transform: translateX(-80px) translateY(-160px) skewX(-15deg) scale(1.1);
+        opacity: 0.6;
+      }
+      83% {
+        transform: translateX(40px) translateY(-200px) skewX(5deg) scale(0.8);
+        opacity: 0.4;
+      }
+    }
+
+    /* Animation Style 6: Bounce Cascade */
+    @keyframes bounceCascade {
+      0%, 100% {
+        transform: translateY(0) scale(1) rotateY(0deg);
+        opacity: 0.4;
+      }
+      10% {
+        transform: translateY(-50px) scale(1.3) rotateY(36deg);
+        opacity: 0.8;
+      }
+      20% {
+        transform: translateY(-20px) scale(0.9) rotateY(72deg);
+        opacity: 0.6;
+      }
+      30% {
+        transform: translateY(-80px) scale(1.5) rotateY(108deg);
+        opacity: 0.9;
+      }
+      40% {
+        transform: translateY(-40px) scale(1.1) rotateY(144deg);
+        opacity: 0.7;
+      }
+      50% {
+        transform: translateY(-100px) scale(0.7) rotateY(180deg);
+        opacity: 0.5;
+      }
+      60% {
+        transform: translateY(-60px) scale(1.2) rotateY(216deg);
+        opacity: 0.8;
+      }
+      70% {
+        transform: translateY(-120px) scale(1.4) rotateY(252deg);
+        opacity: 0.6;
+      }
+      80% {
+        transform: translateY(-80px) scale(0.8) rotateY(288deg);
+        opacity: 0.7;
+      }
+      90% {
+        transform: translateY(-40px) scale(1.1) rotateY(324deg);
+        opacity: 0.5;
+      }
+    }
+
+    /* Animation classes for different styles */
+    .particles.style-1 .particle { animation: float 20s infinite ease-in-out; }
+    .particles.style-2 .particle { animation: spiralDance 15s infinite ease-in-out; }
+    .particles.style-3 .particle { animation: pulseWave 12s infinite ease-in-out; }
+    .particles.style-4 .particle { animation: orbitMotion 18s infinite ease-in-out; }
+    .particles.style-5 .particle { animation: zigzagFlow 14s infinite ease-in-out; }
+    .particles.style-6 .particle { animation: bounceCascade 16s infinite ease-in-out; }
+
+    /* Main container */
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+
+    /* Navigation */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 0;
+      margin-bottom: 60px;
+      animation: slideDown 0.8s ease-out;
+    }
+
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: bold;
+      background: linear-gradient(45deg, #f8fafc, #e2e8f0);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .theme-toggle, .animation-toggle {
+      background: rgba(255, 255, 255, 0.2);
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 50px;
+      padding: 12px 20px;
+      cursor: pointer;
+      font-size: 20px;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .theme-toggle:hover, .animation-toggle:hover {
+      background: rgba(255, 255, 255, 0.3);
+      transform: scale(1.05);
+    }
+
+    .animation-toggle {
+      margin-left: 15px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 30px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      color: #f8fafc;
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: #f8fafc;
+      transition: width 0.3s ease;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    /* Hero section */
+    .hero {
+      text-align: center;
+      padding: 80px 0;
+      animation: fadeInUp 1s ease-out 0.3s both;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 80%;
+    }
+
+    .profile-photo {
+      margin-bottom: 30px;
+      animation: profileFloat 3s ease-in-out infinite;
+    }
+
+    @keyframes profileFloat {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+
+    .profile-avatar {
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      object-fit: cover;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+      transition: all 0.3s ease;
+      border: 4px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .profile-avatar:hover {
+      transform: scale(1.05);
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+      border-color: rgba(255, 255, 255, 0.6);
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 40px;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero h1 {
+      font-size: 64px;
+      margin: 0 0 20px 0;
+      font-weight: 800;
+      line-height: 1.2;
+      color: #f8fafc;
+      text-shadow: 0 4px 8px rgba(0, 0, 0, 0.4), 0 2px 4px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Skill Animation Styles */
+    .hero h1.html-animation {
+      background: linear-gradient(45deg, #e34c26, #f06529, #ffffff);
+      animation: htmlStructure 2s ease-in-out;
+      text-shadow: 0 0 30px rgba(227, 76, 38, 0.6);
+    }
+
+    .hero h1.css-animation {
+      background: linear-gradient(45deg, #1572b6, #33a9dc, #ffffff);
+      animation: cssStyle 2s ease-in-out;
+      text-shadow: 0 0 30px rgba(21, 114, 182, 0.6);
+    }
+
+    .hero h1.javascript-animation {
+      background: linear-gradient(45deg, #f7df1e, #ffda44, #ffffff);
+      animation: jsInteractive 2s ease-in-out;
+      text-shadow: 0 0 30px rgba(247, 223, 30, 0.6);
+    }
+
+    .hero h1.php-animation {
+      background: linear-gradient(45deg, #777bb4, #8892bf, #ffffff);
+      animation: phpServer 2s ease-in-out;
+      text-shadow: 0 0 30px rgba(119, 123, 180, 0.6);
+    }
+
+    .hero h1.java-animation {
+      background: linear-gradient(45deg, #ed8b00, #f89820, #ffffff);
+      animation: javaObject 2s ease-in-out;
+      text-shadow: 0 0 30px rgba(237, 139, 0, 0.6);
+    }
+
+    .hero h1.mysql-animation {
+      background: linear-gradient(45deg, #00758f, #0087a8, #ffffff);
+      animation: mysqlDatabase 2s ease-in-out;
+      text-shadow: 0 0 30px rgba(0, 117, 143, 0.6);
+    }
+
+    @keyframes htmlStructure {
+      0%, 100% { transform: scale(1) rotateY(0deg); }
+      25% { transform: scale(1.1) rotateY(10deg); }
+      50% { transform: scale(1.05) rotateY(0deg); }
+      75% { transform: scale(1.1) rotateY(-10deg); }
+    }
+
+    @keyframes cssStyle {
+      0%, 100% { transform: scale(1) skewX(0deg); }
+      25% { transform: scale(1.08) skewX(5deg); }
+      50% { transform: scale(1.12) skewX(0deg); }
+      75% { transform: scale(1.08) skewX(-5deg); }
+    }
+
+    @keyframes jsInteractive {
+      0%, 100% { transform: scale(1) translateX(0px); }
+      20% { transform: scale(1.1) translateX(10px); }
+      40% { transform: scale(1.05) translateX(-8px); }
+      60% { transform: scale(1.08) translateX(6px); }
+      80% { transform: scale(1.03) translateX(-4px); }
+    }
+
+    @keyframes phpServer {
+      0%, 100% { transform: scale(1) rotateZ(0deg); }
+      25% { transform: scale(1.06) rotateZ(3deg); }
+      50% { transform: scale(1.12) rotateZ(0deg); }
+      75% { transform: scale(1.06) rotateZ(-3deg); }
+    }
+
+    @keyframes javaObject {
+      0%, 100% { transform: scale(1) perspective(500px) rotateX(0deg); }
+      33% { transform: scale(1.08) perspective(500px) rotateX(15deg); }
+      66% { transform: scale(1.04) perspective(500px) rotateX(-10deg); }
+    }
+
+    @keyframes mysqlDatabase {
+      0%, 100% { transform: scale(1) translateY(0px); }
+      25% { transform: scale(1.05) translateY(-8px); }
+      50% { transform: scale(1.1) translateY(0px); }
+      75% { transform: scale(1.05) translateY(8px); }
+    }
+
+    /* Floating HTML Tags Animation */
+    .html-tags {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 5;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .html-tags.active {
+      opacity: 1;
+    }
+
+    .html-tag {
+      position: absolute;
+      font-family: 'Courier New', monospace;
+      font-weight: bold;
+      color: #e34c26;
+      text-shadow: 0 0 10px rgba(227, 76, 38, 0.8);
+      animation: floatTag 3s ease-in-out;
+      font-size: 18px;
+    }
+
+    @keyframes floatTag {
+      0% {
+        opacity: 0;
+        transform: translateY(100px) scale(0.5) rotate(0deg);
+      }
+      20% {
+        opacity: 1;
+        transform: translateY(0px) scale(1) rotate(10deg);
+      }
+      80% {
+        opacity: 1;
+        transform: translateY(-50px) scale(1.2) rotate(-5deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-150px) scale(0.8) rotate(15deg);
+      }
+    }
+
+    /* CSS Selectors Animation */
+    .css-selectors {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 5;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .css-selectors.active {
+      opacity: 1;
+    }
+
+    .css-selector {
+      position: absolute;
+      font-family: 'Courier New', monospace;
+      font-weight: bold;
+      color: #1572b6;
+      text-shadow: 0 0 10px rgba(21, 114, 182, 0.8);
+      animation: spiralCSS 3s ease-in-out;
+      font-size: 16px;
+    }
+
+    @keyframes spiralCSS {
+      0% {
+        opacity: 0;
+        transform: translateX(0px) translateY(0px) scale(0.5) rotate(0deg);
+      }
+      25% {
+        opacity: 1;
+        transform: translateX(50px) translateY(-30px) scale(1) rotate(90deg);
+      }
+      50% {
+        opacity: 1;
+        transform: translateX(0px) translateY(-60px) scale(1.2) rotate(180deg);
+      }
+      75% {
+        opacity: 1;
+        transform: translateX(-50px) translateY(-30px) scale(1) rotate(270deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translateX(0px) translateY(0px) scale(0.5) rotate(360deg);
+      }
+    }
+
+    /* JavaScript Functions Animation */
+    .js-functions {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 5;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .js-functions.active {
+      opacity: 1;
+    }
+
+    .js-function {
+      position: absolute;
+      font-family: 'Courier New', monospace;
+      font-weight: bold;
+      color: #f7df1e;
+      text-shadow: 0 0 10px rgba(247, 223, 30, 0.8);
+      animation: bounceJS 3s ease-in-out;
+      font-size: 14px;
+    }
+
+    @keyframes bounceJS {
+      0% {
+        opacity: 0;
+        transform: translateY(0px) scale(0.3);
+      }
+      15% {
+        opacity: 1;
+        transform: translateY(-40px) scale(1.1);
+      }
+      30% {
+        transform: translateY(-20px) scale(0.9);
+      }
+      45% {
+        transform: translateY(-60px) scale(1.2);
+      }
+      60% {
+        transform: translateY(-30px) scale(0.8);
+      }
+      75% {
+        transform: translateY(-80px) scale(1.3);
+      }
+      90% {
+        opacity: 1;
+        transform: translateY(-40px) scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-120px) scale(0.5);
+      }
+    }
+
+    /* PHP Server Animation */
+    .php-servers {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 5;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .php-servers.active {
+      opacity: 1;
+    }
+
+    .php-server {
+      position: absolute;
+      font-family: 'Courier New', monospace;
+      font-weight: bold;
+      color: #777bb4;
+      text-shadow: 0 0 10px rgba(119, 123, 180, 0.8);
+      animation: serverPulse 3s ease-in-out;
+      font-size: 16px;
+    }
+
+    @keyframes serverPulse {
+      0% {
+        opacity: 0;
+        transform: scale(0.5) rotate(0deg);
+      }
+      20% {
+        opacity: 1;
+        transform: scale(1.2) rotate(5deg);
+      }
+      40% {
+        transform: scale(0.9) rotate(-3deg);
+      }
+      60% {
+        transform: scale(1.3) rotate(8deg);
+      }
+      80% {
+        opacity: 1;
+        transform: scale(1.1) rotate(-2deg);
+      }
+      100% {
+        opacity: 0;
+        transform: scale(0.7) rotate(10deg);
+      }
+    }
+
+    /* Java Objects Animation */
+    .java-objects {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 5;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .java-objects.active {
+      opacity: 1;
+    }
+
+    .java-object {
+      position: absolute;
+      font-family: 'Courier New', monospace;
+      font-weight: bold;
+      color: #ed8b00;
+      text-shadow: 0 0 10px rgba(237, 139, 0, 0.8);
+      animation: objectOrbit 3s ease-in-out;
+      font-size: 15px;
+    }
+
+    @keyframes objectOrbit {
+      0% {
+        opacity: 0;
+        transform: translateX(0px) translateY(0px) scale(0.4) rotate(0deg);
+      }
+      25% {
+        opacity: 1;
+        transform: translateX(60px) translateY(-40px) scale(1.1) rotate(90deg);
+      }
+      50% {
+        opacity: 1;
+        transform: translateX(0px) translateY(-80px) scale(1.3) rotate(180deg);
+      }
+      75% {
+        opacity: 1;
+        transform: translateX(-60px) translateY(-40px) scale(1.1) rotate(270deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translateX(0px) translateY(0px) scale(0.6) rotate(360deg);
+      }
+    }
+
+    /* MySQL Database Animation */
+    .mysql-databases {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 5;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .mysql-databases.active {
+      opacity: 1;
+    }
+
+    .mysql-database {
+      position: absolute;
+      font-family: 'Courier New', monospace;
+      font-weight: bold;
+      color: #00758f;
+      text-shadow: 0 0 10px rgba(0, 117, 143, 0.8);
+      animation: databaseStack 3s ease-in-out;
+      font-size: 14px;
+    }
+
+    @keyframes databaseStack {
+      0% {
+        opacity: 0;
+        transform: translateY(50px) scaleY(0.3) scaleX(1);
+      }
+      20% {
+        opacity: 1;
+        transform: translateY(0px) scaleY(1.2) scaleX(0.9);
+      }
+      40% {
+        transform: translateY(-20px) scaleY(0.8) scaleX(1.1);
+      }
+      60% {
+        transform: translateY(-40px) scaleY(1.4) scaleX(0.8);
+      }
+      80% {
+        opacity: 1;
+        transform: translateY(-20px) scaleY(1.1) scaleX(1);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-80px) scaleY(0.5) scaleX(1.2);
+      }
+    }
+
+    .hero .title {
+      font-size: 28px;
+      margin: 0 0 30px 0;
+      font-weight: 300;
+      opacity: 0.9;
+    }
+
+    .hero .description {
+      font-size: 18px;
+      max-width: 600px;
+      margin: 0 auto 40px auto;
+      line-height: 1.6;
+      opacity: 0.85;
+    }
+
+    .cta-button {
+      display: inline-block;
+      padding: 16px 40px;
+      background: rgba(255, 255, 255, 0.2);
+      color: #f8fafc;
+      text-decoration: none;
+      border-radius: 50px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      backdrop-filter: blur(10px);
+      cursor: pointer;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    .cta-button:hover {
+      background: rgba(255, 255, 255, 0.3);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .resume-button {
+      display: inline-block;
+      padding: 16px 40px;
+      background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+      color: #f8fafc;
+      text-decoration: none;
+      border-radius: 50px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 5px 15px rgba(238, 90, 36, 0.3);
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    .resume-button:hover {
+      background: linear-gradient(45deg, #ee5a24, #ff6b6b);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(238, 90, 36, 0.4);
+    }
+
+    /* Projects grid */
+    .projects {
+      margin: 80px 0;
+      animation: fadeInUp 1s ease-out 0.6s both;
+    }
+
+    .section-title {
+      font-size: 42px;
+      text-align: center;
+      margin-bottom: 60px;
+      font-weight: 700;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+    }
+
+    .project-card {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 30px;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      transition: all 0.4s ease;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+      transition: left 0.5s ease;
+    }
+
+    .project-card:hover::before {
+      left: 100%;
+    }
+
+    .project-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    .project-icon {
+      font-size: 48px;
+      margin-bottom: 20px;
+      display: block;
+    }
+
+    .project-card h3 {
+      font-size: 24px;
+      margin: 0 0 15px 0;
+      font-weight: 600;
+    }
+
+    .project-card p {
+      font-size: 16px;
+      line-height: 1.6;
+      opacity: 0.85;
+      margin: 0;
+    }
+
+    /* Skills section */
+    .skills {
+      margin: 80px 0;
+      animation: fadeInUp 1s ease-out 0.9s both;
+    }
+
+    .skills-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+    }
+
+    .skill-tag {
+      padding: 12px 24px;
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 30px;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      cursor: pointer;
+    }
+
+    .skill-tag:hover {
+      background: rgba(255, 255, 255, 0.25);
+      transform: scale(1.05);
+    }
+
+    /* About section */
+    .about {
+      margin: 80px 0;
+      text-align: center;
+      animation: fadeInUp 1s ease-out 1.2s both;
+    }
+
+    .about-content {
+      max-width: 700px;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 40px;
+      border-radius: 20px;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .about-content p {
+      font-size: 18px;
+      line-height: 1.8;
+      opacity: 0.9;
+      margin: 0;
+    }
+
+    /* Contact section */
+    .contact {
+      margin: 80px 0 40px 0;
+      text-align: center;
+      animation: fadeInUp 1s ease-out 1.5s both;
+    }
+
+    .contact-info {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      margin-top: 40px;
+      flex-wrap: wrap;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 18px;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .contact-item:hover {
+      transform: scale(1.05);
+    }
+
+    .contact-icon {
+      font-size: 24px;
+    }
+
+    /* Scroll indicator */
+    .scroll-indicator {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      animation: bounce 2s infinite;
+      cursor: pointer;
+      z-index: 10;
+    }
+
+    @keyframes bounce {
+      0%, 20%, 50%, 80%, 100% {
+        transform: translateX(-50%) translateY(0);
+      }
+      40% {
+        transform: translateX(-50%) translateY(-10px);
+      }
+      60% {
+        transform: translateX(-50%) translateY(-5px);
+      }
+    }
+
+    .scroll-indicator span {
+      font-size: 32px;
+    }
+
+    /* Dark mode styles */
+    body.dark-mode {
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      animation: darkGradientShift 8s ease-in-out infinite;
+      color: #e2e8f0;
+    }
+
+    @keyframes darkGradientShift {
+      0%, 100% {
+        background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      }
+      25% {
+        background: linear-gradient(135deg, #2c1810 0%, #1a1a2e 50%, #16213e 100%);
+      }
+      50% {
+        background: linear-gradient(135deg, #0f1419 0%, #1a1a2e 50%, #2c1810 100%);
+      }
+      75% {
+        background: linear-gradient(135deg, #16213e 0%, #0f1419 50%, #1a1a2e 100%);
+      }
+    }
+
+    body.dark-mode .particle:nth-child(odd) {
+      background: linear-gradient(45deg, rgba(100, 100, 100, 0.2), rgba(80, 80, 80, 0.1));
+    }
+
+    body.dark-mode .particle:nth-child(even) {
+      background: linear-gradient(45deg, rgba(60, 60, 80, 0.2), rgba(40, 40, 60, 0.1));
+    }
+
+    body.dark-mode .particle:nth-child(3n) {
+      background: linear-gradient(45deg, rgba(80, 60, 100, 0.2), rgba(60, 40, 80, 0.1));
+    }
+
+    body.dark-mode .project-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    body.dark-mode .project-card:hover {
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    body.dark-mode .about-content {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    body.dark-mode .skill-tag {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    body.dark-mode .skill-tag:hover {
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    body.dark-mode .cta-button {
+      background: rgba(255, 255, 255, 0.1);
+      border: 2px solid rgba(255, 255, 255, 0.2);
+    }
+
+    body.dark-mode .cta-button:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    body.dark-mode .theme-toggle, body.dark-mode .animation-toggle {
+      background: rgba(255, 255, 255, 0.1);
+      border: 2px solid rgba(255, 255, 255, 0.2);
+    }
+
+    body.dark-mode .theme-toggle:hover, body.dark-mode .animation-toggle:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    /* Wave color variations for different animation styles */
+    .particles.style-1 ~ .waves-container .wave-1 { fill: rgba(102, 126, 234, 0.15); }
+    .particles.style-1 ~ .waves-container .wave-2 { fill: rgba(118, 75, 162, 0.1); }
+    .particles.style-1 ~ .waves-container .wave-3 { fill: rgba(240, 147, 251, 0.08); }
+
+    .particles.style-2 ~ .waves-container .wave-1 { fill: rgba(79, 172, 254, 0.15); }
+    .particles.style-2 ~ .waves-container .wave-2 { fill: rgba(0, 242, 254, 0.1); }
+    .particles.style-2 ~ .waves-container .wave-3 { fill: rgba(102, 126, 234, 0.08); }
+
+    .particles.style-3 ~ .waves-container .wave-1 { fill: rgba(67, 233, 123, 0.15); }
+    .particles.style-3 ~ .waves-container .wave-2 { fill: rgba(56, 249, 215, 0.1); }
+    .particles.style-3 ~ .waves-container .wave-3 { fill: rgba(79, 172, 254, 0.08); }
+
+    .particles.style-4 ~ .waves-container .wave-1 { fill: rgba(250, 112, 154, 0.15); }
+    .particles.style-4 ~ .waves-container .wave-2 { fill: rgba(254, 225, 64, 0.1); }
+    .particles.style-4 ~ .waves-container .wave-3 { fill: rgba(67, 233, 123, 0.08); }
+
+    .particles.style-5 ~ .waves-container .wave-1 { fill: rgba(255, 154, 158, 0.15); }
+    .particles.style-5 ~ .waves-container .wave-2 { fill: rgba(254, 207, 239, 0.1); }
+    .particles.style-5 ~ .waves-container .wave-3 { fill: rgba(254, 207, 239, 0.08); }
+
+    .particles.style-6 ~ .waves-container .wave-1 { fill: rgba(168, 237, 234, 0.15); }
+    .particles.style-6 ~ .waves-container .wave-2 { fill: rgba(254, 214, 227, 0.1); }
+    .particles.style-6 ~ .waves-container .wave-3 { fill: rgba(210, 153, 194, 0.08); }
+
+    /* Dark mode wave adjustments */
+    body.dark-mode .wave-1 { fill: rgba(255, 255, 255, 0.08) !important; }
+    body.dark-mode .wave-2 { fill: rgba(255, 255, 255, 0.05) !important; }
+    body.dark-mode .wave-3 { fill: rgba(255, 255, 255, 0.03) !important; }
+
+    /* Responsive design */
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 42px;
+      }
+
+      .hero .title {
+        font-size: 22px;
+      }
+
+      .section-title {
+        font-size: 32px;
+      }
+
+      .nav-links {
+        gap: 15px;
+      }
+
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-info {
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .theme-toggle {
+        padding: 10px 16px;
+        font-size: 18px;
+      }
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body><!-- Animated background particles -->
+  <div class="particles" id="particles"></div><!-- Animated wave effects -->
+  <div class="waves-container">
+   <svg class="waves" xmlns="http://www.w3.org/2000/svg" viewbox="0 0 1440 320" preserveaspectratio="none"><path class="wave-1" fill="rgba(255,255,255,0.1)" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,149.3C960,160,1056,160,1152,138.7C1248,117,1344,75,1392,53.3L1440,32L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path>
+   </svg>
+   <svg class="waves waves-2" xmlns="http://www.w3.org/2000/svg" viewbox="0 0 1440 320" preserveaspectratio="none"><path class="wave-2" fill="rgba(255,255,255,0.05)" d="M0,224L48,208C96,192,192,160,288,149.3C384,139,480,149,576,170.7C672,192,768,224,864,224C960,224,1056,192,1152,181.3C1248,171,1344,181,1392,186.7L1440,192L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path>
+   </svg>
+   <svg class="waves waves-3" xmlns="http://www.w3.org/2000/svg" viewbox="0 0 1440 320" preserveaspectratio="none"><path class="wave-3" fill="rgba(255,255,255,0.03)" d="M0,160L48,170.7C96,181,192,203,288,197.3C384,192,480,160,576,138.7C672,117,768,107,864,122.7C960,139,1056,181,1152,186.7C1248,192,1344,160,1392,144L1440,128L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path>
+   </svg>
+  </div><!-- Skill Animation Containers -->
+  <div class="html-tags" id="htmlTags"></div>
+  <div class="css-selectors" id="cssSelectors"></div>
+  <div class="js-functions" id="jsFunctions"></div>
+  <div class="php-servers" id="phpServers"></div>
+  <div class="java-objects" id="javaObjects"></div>
+  <div class="mysql-databases" id="mysqlDatabases"></div>
+  <div class="container"><!-- Navigation -->
+   <nav>
+    <div class="logo">
+     Portfolio
+    </div>
+    <div style="display: flex; align-items: center; gap: 30px;">
+     <ul class="nav-links">
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+     </ul><button class="theme-toggle" onclick="toggleTheme()" id="themeToggle"> <span id="themeIcon">🌙</span> </button> <button class="animation-toggle" onclick="cycleAnimation()" id="animationToggle"> <span id="animationIcon">✨</span> </button>
+    </div>
+   </nav><!-- Hero Section -->
+   <section class="hero">
+    <div class="profile-photo"><img src="jk.jpg" alt="JAYAKUMAR Profile Photo" class="profile-avatar" onerror="this.src=''; this.alt='Profile image failed to load'; this.style.display='none';">
+    </div>
+    <h1 id="hero-name" data-text="JAYAKUMAR">JAYAKUMAR</h1>
+    <p class="title" id="hero-title">Creative Developer &amp; Designer</p>
+    <p class="description" id="hero-description">Crafting beautiful digital experiences with code and creativity. Passionate about building innovative solutions that make a difference.</p>
+    <div class="hero-buttons"><a href="#contact" class="cta-button">Let's Work Together</a> <a href="JK .pdf" class="resume-button" onclick="downloadResume()">📄 Download Resume</a>
+    </div>
+   </section><!-- Projects Section -->
+   <section class="projects" id="projects">
+    <h2 class="section-title">Featured Projects</h2>
+    <div class="projects-grid">
+     <div class="project-card"><span class="project-icon">🚀</span>
+      <h3>E-Commerce Platform</h3>
+      <p>A modern shopping experience with seamless checkout and real-time inventory management.</p>
+     </div>
+     <div class="project-card"><span class="project-icon">📱</span>
+      <h3>Mobile App Design</h3>
+      <p>Intuitive interface design for a fitness tracking application with social features.</p>
+     </div>
+     <div class="project-card"><span class="project-icon">🎨</span>
+      <h3>Brand Identity</h3>
+      <p>Complete visual identity system for a sustainable fashion startup.</p>
+     </div>
+     <div class="project-card"><span class="project-icon">💻</span>
+      <h3>Web Dashboard</h3>
+      <p>Analytics dashboard with interactive data visualizations and reporting tools.</p>
+     </div>
+     <div class="project-card"><span class="project-icon">🎯</span>
+      <h3>Marketing Campaign</h3>
+      <p>Multi-channel digital campaign that increased engagement by 300%.</p>
+     </div>
+     <div class="project-card"><span class="project-icon">🌐</span>
+      <h3>Portfolio Website</h3>
+      <p>Custom-built portfolio site with smooth animations and responsive design.</p>
+     </div>
+    </div>
+   </section><!-- Skills Section -->
+   <section class="skills" id="skills">
+    <h2 class="section-title">Skills &amp; Expertise</h2>
+    <div class="skills-container"><span class="skill-tag">HTML</span> <span class="skill-tag">CSS</span> <span class="skill-tag">JavaScript</span> <span class="skill-tag">PHP</span> <span class="skill-tag">Java</span> <span class="skill-tag">MySQL</span>
+    </div>
+   </section><!-- About Section -->
+   <section class="about" id="about">
+    <h2 class="section-title" id="about-heading">About Me</h2>
+    <div class="about-content">
+     <p id="about-text">I'm a passionate developer and designer with 5+ years of experience creating digital products that users love. I believe in the power of clean code, thoughtful design, and continuous learning. When I'm not coding, you'll find me exploring new technologies, contributing to open source, or enjoying a good cup of coffee.</p>
+    </div>
+   </section><!-- Contact Section -->
+   <section class="contact" id="contact">
+    <h2 class="section-title" id="contact-heading">Get In Touch</h2>
+    <div class="contact-info">
+     <div class="contact-item" onclick="openEmail()"><span class="contact-icon">📧</span> <span id="contact-email">jayakumarm2004@gmail.com</span>
+     </div>
+     <div class="contact-item" onclick="callPhone()"><span class="contact-icon">📱</span> <span>9363583609</span>
+     </div>
+     <div class="contact-item" onclick="openLinkedIn()"><span class="contact-icon">💼</span> <span>LinkedIn</span>
+     </div>
+     <div class="contact-item" onclick="openGitHub()"><span class="contact-icon">🐙</span> <span>GitHub</span>
+     </div>
+    </div>
+   </section>
+  </div><!-- Scroll indicator -->
+  <div class="scroll-indicator" id="scrollIndicator"><span>↓</span>
+  </div>
+  <script>
+    const defaultConfig = {
+      hero_name: "JAYAKUMAR",
+      hero_title: "Creative Developer & Designer",
+      hero_description: "Crafting beautiful digital experiences with code and creativity. Passionate about building innovative solutions that make a difference.",
+      about_heading: "About Me",
+      about_text: "I'm a passionate developer and designer with expertise in creating digital products that users love. I believe in the power of clean code, thoughtful design, and continuous learning. When I'm not coding, you'll find me exploring new technologies, contributing to open source, or enjoying a good cup of coffee.",
+      contact_heading: "Get In Touch",
+      contact_email: "jayakumarm2004@gmail.com",
+      background_color: "#667eea",
+      surface_color: "rgba(255, 255, 255, 0.1)",
+      text_color: "#f8fafc",
+      primary_action_color: "rgba(255, 255, 255, 0.2)",
+      secondary_action_color: "rgba(255, 255, 255, 0.15)",
+      font_family: "Inter",
+      font_size: 16
+    };
+
+    async function onConfigChange(config) {
+      const baseFont = config.font_family || defaultConfig.font_family;
+      const baseFontStack = `-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif`;
+      const baseSize = config.font_size || defaultConfig.font_size;
+
+      document.body.style.fontFamily = `${baseFont}, ${baseFontStack}`;
+
+      const backgroundColor = config.background_color || defaultConfig.background_color;
+      document.body.style.background = `linear-gradient(135deg, ${backgroundColor} 0%, #764ba2 100%)`;
+
+      const surfaceColor = config.surface_color || defaultConfig.surface_color;
+      const textColor = config.text_color || defaultConfig.text_color;
+      const primaryActionColor = config.primary_action_color || defaultConfig.primary_action_color;
+      const secondaryActionColor = config.secondary_action_color || defaultConfig.secondary_action_color;
+
+      document.body.style.color = textColor;
+
+      document.getElementById('hero-name').textContent = config.hero_name || defaultConfig.hero_name;
+      document.getElementById('hero-name').style.fontSize = `${baseSize * 4}px`;
+
+      document.getElementById('hero-title').textContent = config.hero_title || defaultConfig.hero_title;
+      document.getElementById('hero-title').style.fontSize = `${baseSize * 1.75}px`;
+
+      document.getElementById('hero-description').textContent = config.hero_description || defaultConfig.hero_description;
+      document.getElementById('hero-description').style.fontSize = `${baseSize * 1.125}px`;
+
+      document.getElementById('about-heading').textContent = config.about_heading || defaultConfig.about_heading;
+      document.getElementById('about-heading').style.fontSize = `${baseSize * 2.625}px`;
+
+      document.getElementById('about-text').textContent = config.about_text || defaultConfig.about_text;
+      document.getElementById('about-text').style.fontSize = `${baseSize * 1.125}px`;
+
+      document.getElementById('contact-heading').textContent = config.contact_heading || defaultConfig.contact_heading;
+      document.getElementById('contact-heading').style.fontSize = `${baseSize * 2.625}px`;
+
+      document.getElementById('contact-email').textContent = config.contact_email || defaultConfig.contact_email;
+
+      const projectCards = document.querySelectorAll('.project-card');
+      projectCards.forEach(card => {
+        card.style.background = surfaceColor;
+        card.style.color = textColor;
+      });
+
+      const aboutContent = document.querySelector('.about-content');
+      aboutContent.style.background = surfaceColor;
+      aboutContent.style.color = textColor;
+
+      const ctaButton = document.querySelector('.cta-button');
+      ctaButton.style.background = primaryActionColor;
+      ctaButton.style.color = textColor;
+
+      const skillTags = document.querySelectorAll('.skill-tag');
+      skillTags.forEach(tag => {
+        tag.style.background = secondaryActionColor;
+        tag.style.color = textColor;
+      });
+
+      const navLinks = document.querySelectorAll('.nav-links a');
+      navLinks.forEach(link => {
+        link.style.color = textColor;
+      });
+    }
+
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities: (config) => ({
+          recolorables: [
+            {
+              get: () => config.background_color || defaultConfig.background_color,
+              set: (value) => {
+                config.background_color = value;
+                window.elementSdk.setConfig({ background_color: value });
+              }
+            },
+            {
+              get: () => config.surface_color || defaultConfig.surface_color,
+              set: (value) => {
+                config.surface_color = value;
+                window.elementSdk.setConfig({ surface_color: value });
+              }
+            },
+            {
+              get: () => config.text_color || defaultConfig.text_color,
+              set: (value) => {
+                config.text_color = value;
+                window.elementSdk.setConfig({ text_color: value });
+              }
+            },
+            {
+              get: () => config.primary_action_color || defaultConfig.primary_action_color,
+              set: (value) => {
+                config.primary_action_color = value;
+                window.elementSdk.setConfig({ primary_action_color: value });
+              }
+            },
+            {
+              get: () => config.secondary_action_color || defaultConfig.secondary_action_color,
+              set: (value) => {
+                config.secondary_action_color = value;
+                window.elementSdk.setConfig({ secondary_action_color: value });
+              }
+            }
+          ],
+          borderables: [],
+          fontEditable: {
+            get: () => config.font_family || defaultConfig.font_family,
+            set: (value) => {
+              config.font_family = value;
+              window.elementSdk.setConfig({ font_family: value });
+            }
+          },
+          fontSizeable: {
+            get: () => config.font_size || defaultConfig.font_size,
+            set: (value) => {
+              config.font_size = value;
+              window.elementSdk.setConfig({ font_size: value });
+            }
+          }
+        }),
+        mapToEditPanelValues: (config) => new Map([
+          ["hero_name", config.hero_name || defaultConfig.hero_name],
+          ["hero_title", config.hero_title || defaultConfig.hero_title],
+          ["hero_description", config.hero_description || defaultConfig.hero_description],
+          ["about_heading", config.about_heading || defaultConfig.about_heading],
+          ["about_text", config.about_text || defaultConfig.about_text],
+          ["contact_heading", config.contact_heading || defaultConfig.contact_heading],
+          ["contact_email", config.contact_email || defaultConfig.contact_email]
+        ])
+      });
+    }
+
+    // Create animated particles
+    function createParticles() {
+      const particlesContainer = document.getElementById('particles');
+      const particleCount = 20;
+
+      for (let i = 0; i < particleCount; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'particle';
+        
+        const size = Math.random() * 60 + 20;
+        particle.style.width = `${size}px`;
+        particle.style.height = `${size}px`;
+        particle.style.left = `${Math.random() * 100}%`;
+        particle.style.top = `${Math.random() * 100}%`;
+        particle.style.animationDelay = `${Math.random() * 20}s`;
+        particle.style.animationDuration = `${Math.random() * 10 + 15}s`;
+        
+        particlesContainer.appendChild(particle);
+      }
+    }
+
+    // Smooth scroll for navigation links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }
+      });
+    });
+
+    // Hide scroll indicator on scroll
+    let scrollTimeout;
+    window.addEventListener('scroll', () => {
+      const indicator = document.getElementById('scrollIndicator');
+      if (window.scrollY > 100) {
+        indicator.style.opacity = '0';
+      } else {
+        indicator.style.opacity = '1';
+      }
+    });
+
+    // Add intersection observer for scroll animations
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, observerOptions);
+
+    // Skill animation function
+    function animateNameForSkill(skillName) {
+      const nameElement = document.getElementById('hero-name');
+      
+      // Remove any existing animation classes
+      nameElement.className = '';
+      
+      // Add the specific skill animation class
+      setTimeout(() => {
+        nameElement.classList.add(`${skillName.toLowerCase()}-animation`);
+      }, 50);
+      
+      // Trigger skill-specific animations
+      if (skillName.toLowerCase() === 'html') {
+        createHTMLTags();
+      } else if (skillName.toLowerCase() === 'css') {
+        createCSSSelectors();
+      } else if (skillName.toLowerCase() === 'javascript') {
+        createJSFunctions();
+      } else if (skillName.toLowerCase() === 'php') {
+        createPHPServers();
+      } else if (skillName.toLowerCase() === 'java') {
+        createJavaObjects();
+      } else if (skillName.toLowerCase() === 'mysql') {
+        createMySQLDatabases();
+      }
+      
+      // Remove the animation class after animation completes
+      setTimeout(() => {
+        nameElement.className = '';
+      }, 2050);
+    }
+
+    // Create floating HTML tags
+    function createHTMLTags() {
+      const container = document.getElementById('htmlTags');
+      container.innerHTML = '';
+      container.classList.add('active');
+      
+      const tags = ['<div>', '</div>', '<h1>', '</h1>', '<p>', '</p>', '<span>', '</span>', '<img>', '<a>', '</a>', '<ul>', '</ul>', '<li>', '</li>'];
+      
+      tags.forEach((tag, index) => {
+        setTimeout(() => {
+          const tagElement = document.createElement('div');
+          tagElement.className = 'html-tag';
+          tagElement.textContent = tag;
+          tagElement.style.left = Math.random() * 80 + 10 + '%';
+          tagElement.style.top = Math.random() * 60 + 20 + '%';
+          container.appendChild(tagElement);
+          
+          setTimeout(() => {
+            tagElement.remove();
+          }, 3000);
+        }, index * 200);
+      });
+      
+      setTimeout(() => {
+        container.classList.remove('active');
+      }, 3500);
+    }
+
+    // Create CSS selectors animation
+    function createCSSSelectors() {
+      const container = document.getElementById('cssSelectors');
+      container.innerHTML = '';
+      container.classList.add('active');
+      
+      const selectors = ['.class', '#id', 'div', 'h1', 'p', ':hover', ':focus', '@media', 'body', '*', '::before', '::after', '.btn', '.container'];
+      
+      selectors.forEach((selector, index) => {
+        setTimeout(() => {
+          const selectorElement = document.createElement('div');
+          selectorElement.className = 'css-selector';
+          selectorElement.textContent = selector;
+          selectorElement.style.left = Math.random() * 70 + 15 + '%';
+          selectorElement.style.top = Math.random() * 50 + 25 + '%';
+          container.appendChild(selectorElement);
+          
+          setTimeout(() => {
+            selectorElement.remove();
+          }, 3000);
+        }, index * 150);
+      });
+      
+      setTimeout(() => {
+        container.classList.remove('active');
+      }, 3500);
+    }
+
+    // Create JavaScript functions animation
+    function createJSFunctions() {
+      const container = document.getElementById('jsFunctions');
+      container.innerHTML = '';
+      container.classList.add('active');
+      
+      const functions = ['function()', 'const', 'let', 'var', 'if()', 'for()', 'while()', 'return', 'async', 'await', 'console.log()', 'addEventListener()', 'querySelector()', 'fetch()'];
+      
+      functions.forEach((func, index) => {
+        setTimeout(() => {
+          const funcElement = document.createElement('div');
+          funcElement.className = 'js-function';
+          funcElement.textContent = func;
+          funcElement.style.left = Math.random() * 75 + 12.5 + '%';
+          funcElement.style.top = Math.random() * 55 + 22.5 + '%';
+          container.appendChild(funcElement);
+          
+          setTimeout(() => {
+            funcElement.remove();
+          }, 3000);
+        }, index * 180);
+      });
+      
+      setTimeout(() => {
+        container.classList.remove('active');
+      }, 3500);
+    }
+
+    // Create PHP server elements animation
+    function createPHPServers() {
+      const container = document.getElementById('phpServers');
+      container.innerHTML = '';
+      container.classList.add('active');
+      
+      const servers = ['<?php', '?>', '$_GET', '$_POST', 'echo', 'include', 'require', 'function', 'class', '$this', 'mysqli', 'PDO', 'session_start()', 'header()'];
+      
+      servers.forEach((server, index) => {
+        setTimeout(() => {
+          const serverElement = document.createElement('div');
+          serverElement.className = 'php-server';
+          serverElement.textContent = server;
+          serverElement.style.left = Math.random() * 75 + 12.5 + '%';
+          serverElement.style.top = Math.random() * 55 + 22.5 + '%';
+          container.appendChild(serverElement);
+          
+          setTimeout(() => {
+            serverElement.remove();
+          }, 3000);
+        }, index * 160);
+      });
+      
+      setTimeout(() => {
+        container.classList.remove('active');
+      }, 3500);
+    }
+
+    // Create Java objects animation
+    function createJavaObjects() {
+      const container = document.getElementById('javaObjects');
+      container.innerHTML = '';
+      container.classList.add('active');
+      
+      const objects = ['public class', 'private', 'protected', 'static', 'void main()', 'String[]', 'new Object()', 'extends', 'implements', 'interface', 'ArrayList', 'HashMap', 'try{} catch{}', 'import'];
+      
+      objects.forEach((obj, index) => {
+        setTimeout(() => {
+          const objElement = document.createElement('div');
+          objElement.className = 'java-object';
+          objElement.textContent = obj;
+          objElement.style.left = Math.random() * 70 + 15 + '%';
+          objElement.style.top = Math.random() * 50 + 25 + '%';
+          container.appendChild(objElement);
+          
+          setTimeout(() => {
+            objElement.remove();
+          }, 3000);
+        }, index * 170);
+      });
+      
+      setTimeout(() => {
+        container.classList.remove('active');
+      }, 3500);
+    }
+
+    // Create MySQL database animation
+    function createMySQLDatabases() {
+      const container = document.getElementById('mysqlDatabases');
+      container.innerHTML = '';
+      container.classList.add('active');
+      
+      const databases = ['SELECT *', 'FROM table', 'WHERE id=', 'INSERT INTO', 'UPDATE SET', 'DELETE FROM', 'CREATE TABLE', 'ALTER TABLE', 'JOIN ON', 'GROUP BY', 'ORDER BY', 'LIMIT', 'INDEX', 'PRIMARY KEY'];
+      
+      databases.forEach((db, index) => {
+        setTimeout(() => {
+          const dbElement = document.createElement('div');
+          dbElement.className = 'mysql-database';
+          dbElement.textContent = db;
+          dbElement.style.left = Math.random() * 80 + 10 + '%';
+          dbElement.style.top = Math.random() * 60 + 20 + '%';
+          container.appendChild(dbElement);
+          
+          setTimeout(() => {
+            dbElement.remove();
+          }, 3000);
+        }, index * 150);
+      });
+      
+      setTimeout(() => {
+        container.classList.remove('active');
+      }, 3500);
+    }
+
+    // Add click event listeners to skill tags
+    function initializeSkillAnimations() {
+      const skillTags = document.querySelectorAll('.skill-tag');
+      skillTags.forEach(tag => {
+        tag.addEventListener('click', () => {
+          const skillName = tag.textContent.trim();
+          animateNameForSkill(skillName);
+          
+          // Add a visual feedback to the clicked skill
+          tag.style.transform = 'scale(1.2)';
+          tag.style.background = 'rgba(255, 255, 255, 0.4)';
+          
+          setTimeout(() => {
+            tag.style.transform = 'scale(1.05)';
+            tag.style.background = 'rgba(255, 255, 255, 0.15)';
+          }, 200);
+          
+          setTimeout(() => {
+            tag.style.transform = 'scale(1)';
+          }, 400);
+        });
+      });
+    }
+
+    // Contact functions
+    function openEmail() {
+      const email = document.getElementById('contact-email').textContent;
+      window.open(`mailto:${email}?subject=Hello%20from%20your%20portfolio&body=Hi%20JAYAKUMAR,%0A%0AI%20found%20your%20portfolio%20and%20would%20like%20to%20get%20in%20touch.%0A%0ABest%20regards`, '_blank');
+    }
+
+    function callPhone() {
+      window.open('tel:+919363583609', '_blank');
+    }
+
+    function openLinkedIn() {
+      window.open('https://linkedin.com/in/jayakumar', '_blank', 'noopener,noreferrer');
+    }
+
+    function openGitHub() {
+      window.open('https://github.com/9363583609', '_blank', 'noopener,noreferrer');
+    }
+
+    // Resume download function
+function downloadResume() {
+  const pdfUrl = "JAYAKUMAR_RESUME.pdf";
+ // Path of your PDF file
+
+  const link = document.createElement("a");
+  link.href = pdfUrl;
+  link.download = "JK.pdf"; // Download filename
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+}
+
+
+Generated on: ${new Date().toLocaleDateString()}
+      `;
+
+      const blob = new Blob([resumeContent], { type: 'text/plain' });
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'JAYAKUMAR_Resume.txt';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      window.URL.revokeObjectURL(url);
+      
+      // Show download confirmation
+      const button = event.target;
+      const originalText = button.textContent;
+      button.textContent = '✅ Downloaded!';
+      button.style.background = 'linear-gradient(45deg, #43e97b, #38f9d7)';
+      
+      setTimeout(() => {
+        button.textContent = originalText;
+        button.style.background = 'linear-gradient(45deg, #ff6b6b, #ee5a24)';
+      }, 2000);
+    }
+
+    // Animation styles configuration
+    const animationStyles = [
+      { 
+        name: 'Classic Float', 
+        icon: '✨', 
+        class: 'style-1',
+        gradient: 'linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%)'
+      },
+      { 
+        name: 'Spiral Dance', 
+        icon: '🌀', 
+        class: 'style-2',
+        gradient: 'linear-gradient(135deg, #4facfe 0%, #00f2fe 50%, #667eea 100%)'
+      },
+      { 
+        name: 'Pulse Wave', 
+        icon: '💫', 
+        class: 'style-3',
+        gradient: 'linear-gradient(135deg, #43e97b 0%, #38f9d7 50%, #4facfe 100%)'
+      },
+      { 
+        name: 'Orbit Motion', 
+        icon: '🪐', 
+        class: 'style-4',
+        gradient: 'linear-gradient(135deg, #fa709a 0%, #fee140 50%, #43e97b 100%)'
+      },
+      { 
+        name: 'Zigzag Flow', 
+        icon: '⚡', 
+        class: 'style-5',
+        gradient: 'linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%)'
+      },
+      { 
+        name: 'Bounce Cascade', 
+        icon: '🎯', 
+        class: 'style-6',
+        gradient: 'linear-gradient(135deg, #a8edea 0%, #fed6e3 50%, #d299c2 100%)'
+      }
+    ];
+
+    let currentAnimationIndex = 0;
+
+    // Animation cycling functionality
+    function cycleAnimation() {
+      const particles = document.getElementById('particles');
+      const animationIcon = document.getElementById('animationIcon');
+      const animationToggle = document.getElementById('animationToggle');
+      
+      // Remove current animation class
+      particles.className = 'particles';
+      
+      // Move to next animation
+      currentAnimationIndex = (currentAnimationIndex + 1) % animationStyles.length;
+      const currentStyle = animationStyles[currentAnimationIndex];
+      
+      // Add new animation class
+      particles.classList.add(currentStyle.class);
+      
+      // Update background gradient to match animation
+      document.body.style.background = currentStyle.gradient;
+      document.body.style.animation = 'none'; // Stop the default gradient animation
+      
+      // Update button icon
+      animationIcon.textContent = currentStyle.icon;
+      
+      // Save preference
+      localStorage.setItem('animationStyle', currentAnimationIndex.toString());
+      
+      // Visual feedback
+      animationToggle.style.transform = 'scale(1.2) rotate(360deg)';
+      animationToggle.style.background = 'rgba(255, 255, 255, 0.4)';
+      
+      setTimeout(() => {
+        animationToggle.style.transform = 'scale(1)';
+        animationToggle.style.background = 'rgba(255, 255, 255, 0.2)';
+      }, 300);
+      
+      // Show animation name briefly
+      showAnimationName(currentStyle.name);
+    }
+
+    // Show animation name notification
+    function showAnimationName(name) {
+      // Remove existing notification if any
+      const existingNotification = document.querySelector('.animation-notification');
+      if (existingNotification) {
+        existingNotification.remove();
+      }
+      
+      // Create notification
+      const notification = document.createElement('div');
+      notification.className = 'animation-notification';
+      notification.textContent = `Animation: ${name}`;
+      notification.style.cssText = `
+        position: fixed;
+        top: 100px;
+        right: 30px;
+        background: rgba(255, 255, 255, 0.9);
+        color: #333;
+        padding: 12px 20px;
+        border-radius: 25px;
+        font-weight: 600;
+        font-size: 14px;
+        z-index: 1000;
+        backdrop-filter: blur(10px);
+        border: 2px solid rgba(255, 255, 255, 0.3);
+        transform: translateX(300px);
+        transition: all 0.3s ease;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      `;
+      
+      document.body.appendChild(notification);
+      
+      // Animate in
+      setTimeout(() => {
+        notification.style.transform = 'translateX(0)';
+      }, 50);
+      
+      // Animate out and remove
+      setTimeout(() => {
+        notification.style.transform = 'translateX(300px)';
+        setTimeout(() => {
+          if (notification.parentNode) {
+            notification.remove();
+          }
+        }, 300);
+      }, 2000);
+    }
+
+    // Load saved animation style
+    function loadAnimationStyle() {
+      const savedStyle = localStorage.getItem('animationStyle');
+      const particles = document.getElementById('particles');
+      const animationIcon = document.getElementById('animationIcon');
+      
+      if (savedStyle !== null) {
+        currentAnimationIndex = parseInt(savedStyle);
+      }
+      
+      const currentStyle = animationStyles[currentAnimationIndex];
+      particles.classList.add(currentStyle.class);
+      animationIcon.textContent = currentStyle.icon;
+      
+      // Apply the saved background gradient
+      document.body.style.background = currentStyle.gradient;
+      document.body.style.animation = 'none'; // Stop the default gradient animation
+    }
+
+    // Theme toggle functionality
+    function toggleTheme() {
+      const body = document.body;
+      const themeIcon = document.getElementById('themeIcon');
+      
+      body.classList.toggle('dark-mode');
+      
+      if (body.classList.contains('dark-mode')) {
+        themeIcon.textContent = '☀️';
+        localStorage.setItem('theme', 'dark');
+      } else {
+        themeIcon.textContent = '🌙';
+        localStorage.setItem('theme', 'light');
+      }
+    }
+
+    // Load saved theme on page load
+    function loadTheme() {
+      const savedTheme = localStorage.getItem('theme');
+      const body = document.body;
+      const themeIcon = document.getElementById('themeIcon');
+      
+      if (savedTheme === 'dark') {
+        body.classList.add('dark-mode');
+        themeIcon.textContent = '☀️';
+      } else {
+        body.classList.remove('dark-mode');
+        themeIcon.textContent = '🌙';
+      }
+    }
+
+    // Initialize
+    createParticles();
+    initializeSkillAnimations();
+    loadTheme();
+    loadAnimationStyle();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'99b22e8fe5b17e91',t:'MTc2MjU3NDYyMC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
